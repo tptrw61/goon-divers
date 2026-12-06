@@ -27,6 +27,7 @@ const STRATAGEMS = [
   ["Eagle Cluster Bomb",              "eagle"],
   ["Eagle Smoke Strike",              "eagle"],
   ["Eagle Napalm Airstrike",          "eagle"],
+  ["Eagle Gas Airstrike",             "eagle"],
   ["Eagle 110mm Rocket Pods",         "eagle"],
   ["Eagle 500kg Bomb",                "eagle"],
 
@@ -84,6 +85,7 @@ const STRATAGEMS = [
   /* --- Vehicles & Exosuits ------------------------------------------------ */
   ["M-103 Supply FRV",                "vehicle"],
   ["M-102 Gunner FRV",                "vehicle"],
+  ["M-104 Incinerator FRV",           "vehicle"],
   ["EXO-45 Patriot Exosuit",          "vehicle"],
   ["EXO-49 Emancipator Exosuit",      "vehicle"],
   ["EXO-55 Breakthrough Exosuit",     "vehicle"],
@@ -116,7 +118,7 @@ const STRATAGEMS = [
 /* Stratagems a diver can only have one of at a time, so a single loadout never
    rolls two from the same group. Names must match STRATAGEMS exactly. */
 const EXCLUSIVE_STRATAGEMS = [
-  ["M-103 Supply FRV", "M-102 Gunner FRV"],
+  ["M-103 Supply FRV", "M-102 Gunner FRV", "M-104 Incinerator FRV"],
   ["TD-220 Bastion MK XVI", "TD-110 Maelstrom"],
   ["EXO-45 Patriot Exosuit", "EXO-49 Emancipator Exosuit",
    "EXO-55 Breakthrough Exosuit", "EXO-51 Lumberer Exosuit"],
