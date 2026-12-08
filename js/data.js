@@ -186,6 +186,7 @@ const PRIMARIES = [
   ["R/40-K Hot-Shot Marksman Rifle",  "Energy"],
   ["LAS-44 Nova",                     "Energy"],
   ["LAS-12 Sai",                      "Energy"],
+  ["LAS-22 Shear",                    "Energy"],
 
   ["VG-70 Variable",                  "Special"],
   ["FLAM-66 Torcher",                 "Special"],
@@ -248,6 +249,7 @@ const GRENADES = [
   ["G-8 Immolation",                  "Grenade"],
   ["G-60 Anti-Tank Seeker",           "Grenade"],
   ["G-11 Caltrops",                   "Grenade"],
+  ["BE-3 Hive",                       "Grenade"],
 ];
 
 const BOOSTERS = [
@@ -271,6 +273,9 @@ const BOOSTERS = [
   ["Concealed Insertion",             "Booster"],
   ["Integrated Extinguishers",        "Booster"],
   ["Surplus EAT Allocation",          "Booster"],
+  ["FRV Support: Gunner",              "Booster"],
+  ["FRV Support: Incinerator",         "Booster"],
+  ["FRV Support: Supply",              "Booster"],
 ];
 
 /* ============================================================================
@@ -478,6 +483,13 @@ const WARBOND_ITEMS = {
     "LAS-44 Nova",
     "P-44 Mist",
     "G-11 Caltrops",
+  ],
+  "Helldrivers": [
+    "LAS-22 Shear",
+    "BE-3 Hive",
+    "FRV Support: Gunner",
+    "FRV Support: Incinerator",
+    "FRV Support: Supply",
   ],
 };
 
