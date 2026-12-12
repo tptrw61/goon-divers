@@ -66,13 +66,18 @@ function saveDisabledWarbonds() {
   } catch (err) { /* choices won't persist; the page still works */ }
 }
 
+/** `pool` without anything from a warbond the given diver has switched off. */
+function allowedFor(pool, diverIndex) {
+  const off = disabledWarbonds[diverIndex];
+  return off && off.size
+    ? pool.filter((entry) => !off.has(WARBOND_OF[entry[0]]))
+    : pool;
+}
+
 /** Pick one entry from `pool`, skipping any whose name is in `exclude` and
  *  any from a warbond the given diver has switched off. */
 function pick(pool, exclude = [], diverIndex) {
-  const off = disabledWarbonds[diverIndex];
-  const allowed = off && off.size
-    ? pool.filter((entry) => !off.has(WARBOND_OF[entry[0]]))
-    : pool;
+  const allowed = allowedFor(pool, diverIndex);
   const open = allowed.filter((entry) => !exclude.includes(entry[0]));
   const from = open.length ? open : allowed;
   return from[Math.floor(Math.random() * from.length)];
@@ -162,7 +167,7 @@ function paintSlot(diverIndex, slotKey, stratIndex) {
   if (slotKey === "stratagem") {
     const entry = diver.stratagems[stratIndex];
     const row   = ref.stratagems[stratIndex];
-    settle(row.name, STRATAGEMS, entry, (e) => {
+    settle(row.name, allowedFor(STRATAGEMS, diverIndex), entry, (e) => {
       row.kind.textContent = GROUP_LABEL[e[1]] || "Stratagem";
       row.wrap.style.setProperty("--tag", `var(--g-${e[1]})`);
       row.name.textContent = e[0];
@@ -172,7 +177,7 @@ function paintSlot(diverIndex, slotKey, stratIndex) {
     const slot  = KIT_SLOTS.find((s) => s.key === slotKey);
     const entry = diver[slotKey];
     const row   = ref[slotKey];
-    settle(row.name, slot.pool, entry, (e) => {
+    settle(row.name, allowedFor(slot.pool, diverIndex), entry, (e) => {
       row.kind.textContent = `${slot.label} · ${e[1]}`;
       row.name.textContent = e[0];
       paintNote(row.note, e[0]);

@@ -101,6 +101,7 @@ const STRATAGEMS = [
   ["A/MLS-4X Rocket Sentry",          "sentry"],
   ["A/ARC-3 Tesla Tower",             "sentry"],
   ["A/M-23 EMS Mortar Sentry",        "sentry"],
+  ["A/GM-17 Gas Mortar Sentry",       "sentry"],
   ["A/LAS-98 Laser Sentry",           "sentry"],
   ["A/FLAM-40 Flame Sentry",          "sentry"],
 
@@ -454,6 +455,7 @@ const WARBOND_ITEMS = {
     "P-69 Veto",
     "G-48 Giga Grenade",
     "B/FLAM-80 Cremator",
+    "A/GM-17 Gas Mortar Sentry",
   ],
   "Exo Experts": [
     "SMG-203 Gallant",
